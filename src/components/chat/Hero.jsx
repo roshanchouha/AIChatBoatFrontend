@@ -3,18 +3,18 @@ import { Sparkles } from "lucide-react";
 export default function HeroSection() {
   return (
     <div className="text-center">
-      <div className="inline-flex items-center gap-2 bg-violet-50 text-violet-600 px-5 py-2 rounded-full">
+      <div className="inline-flex items-center gap-2 rounded-full bg-amber-50 px-5 py-2 text-amber-700">
         <Sparkles size={16} />
         AI Powered Assistant
       </div>
 
-      <h1 className="mt-8 text-6xl font-bold">
-        How can I <span className="text-violet-600">help</span> you today?
+      <h1 className="mt-8 text-4xl font-bold text-zinc-950 md:text-6xl">
+        Ask anything and connect it to your <span className="text-amber-600">backend</span>
       </h1>
 
-      <p className="mt-6 text-gray-500 text-xl max-w-3xl mx-auto">
-        Ask coding questions, generate content, build applications, debug
-        errors, or learn AI and MERN development.
+      <p className="mx-auto mt-6 max-w-3xl text-lg text-zinc-500 md:text-xl">
+        Send prompts, display responses, and reuse the same Axios handler for
+        chat, auth, and any CRUD endpoint in your app.
       </p>
     </div>
   );
