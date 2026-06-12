@@ -6,60 +6,66 @@ import {
   MessageCircle,
   PenSquare,
 } from "lucide-react";
-
-const chats = [
-  "Explain React Hooks",
-  "Create a MERN Auth System",
-  "How does RAG work?",
-  "Optimize MongoDB Queries",
-];
+import { useDispatch, useSelector } from "react-redux";
+import { startNewChat } from "@/redux/slices/chatSlices";
 
 export default function Sidebar() {
+  const dispatch = useDispatch();
+  const recentChats = useSelector((state) => state.chat.recentChats);
+
   return (
-    <aside className="w-[320px] border-r bg-white flex flex-col">
+    <aside className="hidden w-[320px] border-r border-zinc-200 bg-white/80 backdrop-blur lg:flex lg:flex-col">
       <div className="p-6">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="font-bold text-3xl">AI Assistant</h1>
-            <p className="text-gray-500">Powered by Gemini / OpenAI</p>
+            <h1 className="text-3xl font-bold">AI Assistant</h1>
+            <p className="text-zinc-500">Chat UI with reusable backend API layer</p>
           </div>
 
-          <PenSquare size={20} />
+          <PenSquare size={20} className="text-zinc-500" />
         </div>
 
-        <button className="w-full mt-8 border rounded-xl py-3 flex justify-center items-center gap-2">
+        <button
+          type="button"
+          onClick={() => dispatch(startNewChat())}
+          className="mt-8 flex w-full items-center justify-center gap-2 rounded-2xl border border-zinc-200 py-3 font-medium"
+        >
           <Plus size={18} />
           New Chat
         </button>
       </div>
 
-      <div className="px-6 space-y-2">
-        <button className="w-full flex items-center gap-3 bg-violet-50 text-violet-600 rounded-xl p-3">
+      <div className="space-y-2 px-6">
+        <button type="button" className="flex w-full items-center gap-3 rounded-2xl bg-amber-50 p-3 text-amber-700">
           <Home size={18} />
           Home
         </button>
 
-        <button className="w-full flex items-center gap-3 p-3">
+        <button type="button" className="flex w-full items-center gap-3 p-3 text-zinc-600">
           <Compass size={18} />
           Explore
         </button>
 
-        <button className="w-full flex items-center gap-3 p-3">
+        <button type="button" className="flex w-full items-center gap-3 p-3 text-zinc-600">
           <Bookmark size={18} />
           Saved Prompts
         </button>
       </div>
 
-      <div className="mt-8 px-6">
-        <h3 className="font-semibold mb-4">Recent Chats</h3>
+      <div className="mt-8 flex-1 px-6 pb-6">
+        <h3 className="mb-4 font-semibold">Recent Chats</h3>
 
         <div className="space-y-4">
-          {chats.map((chat) => (
-            <div key={chat} className="flex gap-3 text-sm">
-              <MessageCircle size={16} />
-              {chat}
-            </div>
-          ))}
+          {recentChats.length ? (
+            recentChats.map((chat) => (
+              <div key={chat} className="flex gap-3 text-sm text-zinc-600">
+                <MessageCircle size={16} />
+                <span className="line-clamp-2">{chat}</span>
+              </div>
+            ))
+          ) : (
+            <p className="text-sm text-zinc-400">Your recent prompts will appear here.</p>
+          )}
         </div>
       </div>
     </aside>

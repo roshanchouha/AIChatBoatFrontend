@@ -9,11 +9,16 @@ const iconMap = {
   server: <Server />,
 };
 
-export default function PromptGrid() {
+export default function PromptGrid({ onPromptSelect }) {
   return (
-    <div className="grid grid-cols-4 gap-6 mt-14">
+    <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
       {prompts.map((item) => (
-        <PromptCard key={item.title} {...item} icon={iconMap[item.icon]} />
+        <PromptCard
+          key={item.title}
+          {...item}
+          icon={iconMap[item.icon]}
+          onSelect={() => onPromptSelect(item.title)}
+        />
       ))}
     </div>
   );

@@ -1,21 +1,26 @@
 import { ArrowRight } from "lucide-react";
 
-export default function PromptCard({ title, description, icon }) {
+export default function PromptCard({ title, description, icon, onSelect }) {
   return (
-    <div className="border rounded-3xl p-6 hover:shadow-lg transition-all cursor-pointer">
-      <div className="w-14 h-14 rounded-xl bg-violet-50 flex items-center justify-center">
-        {icon}
-      </div>
+    <button
+      type="button"
+      onClick={onSelect}
+      className="rounded-3xl border border-zinc-200 bg-white p-6 text-left transition-all hover:-translate-y-0.5 hover:shadow-lg"
+    >
+      <div className="flex items-start justify-between gap-4">
+        <div className="flex-1">
+          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-50 text-amber-700">
+            {icon}
+          </div>
 
-      <h3 className="font-semibold mt-6 text-xl">{title}</h3>
+          <h3 className="mt-6 text-xl font-semibold">{title}</h3>
+          <p className="mt-3 text-sm leading-6 text-zinc-500">{description}</p>
+        </div>
 
-      <p className="text-gray-500 mt-3">{description}</p>
-
-      <div className="flex justify-end mt-6">
-        <button className="border rounded-full p-2">
+        <span className="rounded-full border border-zinc-200 p-2 text-zinc-500">
           <ArrowRight size={18} />
-        </button>
+        </span>
       </div>
-    </div>
+    </button>
   );
 }
